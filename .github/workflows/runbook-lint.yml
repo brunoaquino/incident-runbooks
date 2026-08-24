@@ -1,0 +1,25 @@
+name: Runbook lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  required-sections:
+    name: Severity Comms Rollback
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fail if a runbook lacks a required section
+        run: python3 scripts/check_runbook_sections.py runbooks
+
+      - name: Fail the checker on its own fixtures
+        run: python3 scripts/check_runbook_sections.py --self-test
